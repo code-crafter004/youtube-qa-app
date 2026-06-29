@@ -3,4 +3,4 @@ echo ".env
 venv/
 __pycache__/
 *.pyc
-.chroma/" > .gitignore
+.chroma/" > .gitignore.env
