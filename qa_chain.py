@@ -1,12 +1,15 @@
 import os
-import time
+import streamlit as st
 from google import genai
 from google.genai import types
 from dotenv import load_dotenv
 
 load_dotenv()
 
-client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+# Works both locally (.env) and on Streamlit Cloud (st.secrets)
+api_key = os.getenv("GEMINI_API_KEY") or st.secrets.get("GEMINI_API_KEY")
+
+client = genai.Client(api_key=api_key)
 
 SYSTEM_PROMPT = """You are a helpful video assistant. You answer questions 
 strictly based on the video transcript provided to you.
